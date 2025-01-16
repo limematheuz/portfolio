@@ -102,4 +102,9 @@
   .techItem {
     min-width: 100px;
   }
+
+  .tech-container p {
+    font-weight: 600;
+    font-size: var(--xxsmall-font-mobile);
+  }
 }
