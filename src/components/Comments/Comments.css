@@ -89,7 +89,7 @@
   align-items: center;
   top: 10px;
   right: 10px;
-  background-color: var(--border-color);
+  background-color: var(--color-bg);
   border: none;
   border-radius: 4px;
   position: absolute;
