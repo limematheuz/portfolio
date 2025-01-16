@@ -1,22 +1,22 @@
 .comments-section {
   width: 100%;
-  /* height: 500px; */
+  /* height: 80dvh; */
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  margin-top: 15%;
-  /* gap: 2rem; */
-  /* border: 1px solid #ccc; */
+  gap: 4rem;
+  margin-top: 10%;
   overflow: scroll;
   overflow: hidden;
+  /* border: 1px solid #ff0000; */
 }
 
 .comments-section h2 {
   font-size: var(--big-size-font);
   font-weight: 500;
   text-transform: uppercase;
-  margin-bottom: 4rem;
+  /* margin-bottom: 2rem; */
 }
 
 .comments-container {
@@ -26,7 +26,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 2rem;
+  gap: 1rem;
   /* border: 1px solid #ccc; */
 }
 
@@ -39,21 +39,21 @@
   flex-wrap: nowrap;
   gap: 20px;
   overflow: scroll;
-  overflow: hidden;
+  overflow: auto;
   scroll-behavior: smooth;
-
+  scrollbar-width: none;
   /* border: 1px solid #ff0000; */
 }
 
 .comment-card {
   width: 100%;
-  min-width: 290px;
+  min-width: 320px;
   height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  /* margin-top: 1rem; */
+  /* background-color: var(--border-color); */
   padding: 1rem;
   gap: 12px;
   border: 1px solid var(--border-color);
@@ -80,17 +80,16 @@
   font-weight: 700;
 }
 
-
 .comments-options {
   appearance: none;
   height: 10px;
-  max-width: 10px;
+  max-width: 1px;
   display: flex;
   justify-content: center;
   align-items: center;
   top: 10px;
   right: 10px;
-  background-color: var(--color-bg);
+  background-color: var(--border-color);
   border: none;
   border-radius: 4px;
   position: absolute;
@@ -132,9 +131,9 @@
   color: var(--color-bg);
 }
 
-.addComment-btn{
-  max-width: 160px;
-  max-height: 40px;
+.addComment-btn {
+  max-width: 180px;
+  max-height: 50px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -153,4 +152,40 @@
   transition: all 0.3s ease;
   background-color: var(--button-hover);
   color: var(--color-bg);
+}
+
+@media screen and (max-width: 768px) {
+  .comments-section {
+    margin-top: 15%;
+  }
+
+  .comments-container-slider {
+    height: 180px;
+    gap: 10px;
+  }
+
+  .comment-card {
+    min-width: 270px;
+    padding: 0.6rem;
+    gap: 8px;
+  }
+
+  .comment-user span {
+    width: 30px;
+    height: 30px;
+  }
+
+  .comments-options {
+    top: 5px;
+    right: 5px;
+  }
+
+  .comments-buttons button {
+    padding: 8px 12px;
+  }
+
+  .addComment-btn {
+    /* max-width: 140px; */
+    max-height: 40px;
+  }
 }

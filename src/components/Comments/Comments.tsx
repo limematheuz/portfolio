@@ -62,9 +62,6 @@ export default function Comments() {
                 onChange={(e) => handleSelectChange(e.target.value, id)}
                 defaultValue=""
               >
-                <option value="" disabled>
-                  ...
-                </option>
                 <option value="delete">Delete</option>
                 <option value="edit">Edit</option>
               </select>

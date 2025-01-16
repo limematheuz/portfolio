@@ -41,7 +41,7 @@ export default function CommentForm({ onClose }: CommentFormProps) {
           value={comment}
           onChange={(e) => setComment(e.target.value)}
         ></textarea>
-        <button type="submit">Submit</button>
+        <button type="submit">SUBMIT</button>
         {/* {loading && <p>Loading...</p>} */}
       </div>
     </form>

@@ -5,7 +5,7 @@
   align-items: flex-start;
   margin-top: 10%;
   width: 100%;
-  height: 100%;
+  /* height: 100%; */
 }
 
 .bentoProjects-container h2 {
@@ -199,10 +199,6 @@
     width: 100%;
     place-self: center;
     /* border: 1px solid rgb(255, 255, 255); */
-  }
-
-  .bentoProjects-container h2 {
-    margin-left: 1rem;
   }
 
   .bento-item {
