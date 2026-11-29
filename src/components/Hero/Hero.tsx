@@ -38,9 +38,9 @@ export default function Hero() {
           <span className="text sec-text" ref={textRef}></span>
         </div>
         <p className="hero-subtitle">
-          who loves learning new things and taking on
-          challenges. I'm excited about new opportunities and always looking to
-          grow both personally and professionally.
+          Full Stack Developer working with Python (FastAPI), Next.js, TypeScript,
+          Java, React, and Angular. Currently studying CFGS DAW at La Salle Gràcia
+          and open to a company internship opportunity starting next year.
         </p>
         <div className="hero-buttons">
           <a
@@ -59,7 +59,7 @@ export default function Hero() {
           </a>
         </div>
         <div className="hero-badge">
-          <h3>Shut up and let's work</h3>
+          <h3>Open to 2027 Internship · Let's work</h3>
           {/* <img src={check} alt="" /> */}
         </div>
       </div>

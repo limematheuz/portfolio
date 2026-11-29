@@ -4,19 +4,19 @@ function Tech() {
   return (
     <section className="tech-container">
       <div className="techItem techItem1">
-        <p>HTML</p>
+        <p>PYTHON</p>
       </div>
       <div className="techItem techItem2">
-        <p>CSS</p>
+        <p>FASTAPI</p>
       </div>
       <div className="techItem techItem3">
-        <p>JAVASCRIPT</p>
+        <p>NEXT.JS</p>
       </div>
       <div className="techItem techItem4">
         <p>TYPESCRIPT</p>
       </div>
       <div className="techItem techItem5">
-        <p>C#</p>
+        <p>JAVA</p>
       </div>
       <div className="techItem techItem6">
         <p>REACT</p>
@@ -25,7 +25,7 @@ function Tech() {
         <p>ANGULAR</p>
       </div>
       <div className="techItem techItem8">
-        <p>NODE</p>
+        <p>DOCKER</p>
       </div>
     </section>
   );

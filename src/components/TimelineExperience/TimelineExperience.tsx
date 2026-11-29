@@ -13,23 +13,19 @@ export default function TimelineExperience() {
           <div className="timeline-point" />
           <Timeline.Content className="timeline-content">
             <Timeline.Time className="timeline-date">
-              <p>Sep 2023 - Sep 2024</p>
+              <p>Feb 2026 - Apr 2026</p>
             </Timeline.Time>
             <Timeline.Title className="timeline-title">
-              Full Stack Developer
+              Network Documentation Technician (Freelance) · Innovatic
             </Timeline.Title>
             <Timeline.Body className="timeline-body-info">
               <p>
-                - I was part of development teams focused on creating
-                applications <strong>(CRM systems)</strong>.
+                - Documented Baricentro's network inventory using{" "}
+                <strong>NetBox</strong>.
               </p>
               <p>
-                - Applying agile methodologies and{" "}
-                <strong>collaborative development</strong> practices.
-              </p>
-              <p>
-                - I worked on integrating <strong>databases</strong> and
-                designing modern and efficient user interfaces.
+                - Automated extraction of device and connection data and
+                structured the technical documentation.
               </p>
             </Timeline.Body>
           </Timeline.Content>
@@ -38,16 +34,22 @@ export default function TimelineExperience() {
           <div className="timeline-point" />
           <Timeline.Content className="timeline-content">
             <Timeline.Time className="timeline-date">
-              <p> Feb 2024 - Feb 2024</p>
+              <p>Aug 2025 - Feb 2026</p>
             </Timeline.Time>
             <Timeline.Title className="timeline-title">
-              Frontend Developer
+              Web Developer · Elha Laser Center
             </Timeline.Title>
             <Timeline.Body className="timeline-body-info">
-              A website designed to present the{" "}
-              <strong>company's services</strong> clearly and attractively,
-              facilitating <strong>direct contact</strong> between customers and
-              the company through <strong>simple and accessible forms</strong>.
+              <p>
+                - Full-time role after internship, leading maintenance and
+                optimization of international WordPress sites (ES, FR, IT).
+              </p>
+              <p>
+                - Built custom <strong>PHP</strong> &{" "}
+                <strong>JavaScript</strong> features, managed{" "}
+                <strong>SQL</strong> data, and automated workflows with{" "}
+                <strong>Make</strong>.
+              </p>
             </Timeline.Body>
           </Timeline.Content>
         </Timeline.Item>
@@ -55,16 +57,32 @@ export default function TimelineExperience() {
           <div className="timeline-point" />
           <Timeline.Content className="timeline-content">
             <Timeline.Time className="timeline-date">
-              <p>Jan 2024 - Jan 2024</p>
+              <p>Feb 2025 - Jul 2025</p>
             </Timeline.Time>
             <Timeline.Title className="timeline-title">
-              Frontend Developer
+              Web Developer (Internship) · Elha Laser Center
             </Timeline.Title>
             <Timeline.Body className="timeline-body-info">
-              A website designed to clearly and attractively present the{" "}
-              <strong>company's services</strong>, facilitating{" "}
-              <strong>direct contact</strong> between customers and the company
-              through <strong>simple and accessible forms</strong>.
+              6-month internship maintaining and styling{" "}
+              <strong>WordPress</strong> websites, implementing technical{" "}
+              <strong>SEO</strong> best practices, and supporting digital
+              campaigns.
+            </Timeline.Body>
+          </Timeline.Content>
+        </Timeline.Item>
+        <Timeline.Item className="timeline-info">
+          <div className="timeline-point" />
+          <Timeline.Content className="timeline-content">
+            <Timeline.Time className="timeline-date">
+              <p>Jan 2024 - Apr 2024</p>
+            </Timeline.Time>
+            <Timeline.Title className="timeline-title">
+              Full Stack Developer (Freelance)
+            </Timeline.Title>
+            <Timeline.Body className="timeline-body-info">
+              Designed and built corporate websites using <strong>React</strong>
+              , <strong>JavaScript</strong>, <strong>Firebase</strong>, and{" "}
+              <strong>Figma</strong> with accessible lead-capture forms.
             </Timeline.Body>
           </Timeline.Content>
         </Timeline.Item>
@@ -75,11 +93,10 @@ export default function TimelineExperience() {
               <p>Jul 2019 - Feb 2024</p>
             </Timeline.Time>
             <Timeline.Title className="timeline-title">
-              Assistant Manager
+              Assistant Manager · Valvi
             </Timeline.Title>
             <Timeline.Body className="timeline-body-info">
-              My main task was to <strong>manage and guide</strong> the team in
-              their daily activities to{" "}
+              Daily team management and coordination to{" "}
               <strong>achieve the company's goals</strong>.
             </Timeline.Body>
           </Timeline.Content>
