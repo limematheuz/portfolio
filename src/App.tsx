@@ -1,21 +1,49 @@
-import { BrowserRouter } from "react-router-dom";
-import Router from "./Router.tsx";
-import { ThemeProvider } from "./Context/ThemeContext.tsx";
-import { CommentProvider } from "./Context/CommentContext.tsx";
+import { useState } from "react";
+import { ExperienceEducationSection } from "@/components/sections/ExperienceEducationSection";
+import { FloatingDockNav } from "@/components/sections/FloatingDockNav";
+import { Footer } from "@/components/sections/Footer";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { Navbar } from "@/components/sections/Navbar";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { StackSection } from "@/components/sections/StackSection";
+import { type Locale } from "@/data/portfolio";
+import { useTheme } from "@/hooks/use-theme";
 
-export default function App() {
+export function App() {
+  const { theme, toggleTheme } = useTheme();
+  const [locale, setLocale] = useState<Locale>("es");
+
+  const toggleLocale = () => {
+    setLocale((prev) => {
+      const next = prev === "es" ? "en" : "es";
+      document.documentElement.lang = next;
+      return next;
+    });
+  };
+
   return (
-    <ThemeProvider>
-      <CommentProvider>
-      <BrowserRouter
-        future={{
-          v7_relativeSplatPath: true,
-          v7_startTransition: true,
-        }}
-      >
-        <Router />
-      </BrowserRouter>
-      </CommentProvider>
-    </ThemeProvider>
+    <div className="min-h-dvh bg-background text-foreground">
+      <Navbar
+        locale={locale}
+        onToggleLocale={toggleLocale}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+      <main>
+        <HeroSection locale={locale} theme={theme} />
+        <ProjectsSection locale={locale} />
+        <ExperienceEducationSection locale={locale} />
+        <StackSection locale={locale} />
+      </main>
+      <Footer locale={locale} />
+      <FloatingDockNav
+        locale={locale}
+        onToggleLocale={toggleLocale}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+    </div>
   );
 }
+
+export default App;

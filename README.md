@@ -1,28 +1,33 @@
 # Matheus Ribeiro — Full Stack Developer Portfolio
 
-Personal portfolio built with **React**, **TypeScript**, and **Vite**, showcasing my experience, tech stack, and featured projects.
+Modern, modular developer portfolio built from scratch with **React 19**, **TypeScript**, **Vite 6**, **Tailwind CSS v4**, and **Motion**, combining curated registry components (`PixelatedCanvas`, `CutoutCard`, and `Dock`) over a unified global Light/Dark token architecture.
 
 - **Live site:** [portfolio-matheuz.vercel.app](https://www.portfolio-matheuz.vercel.app/)
 - **LinkedIn:** [linkedin.com/in/matheus-ribeiro-lima](https://www.linkedin.com/in/matheus-ribeiro-lima/)
 - **GitHub:** [github.com/limematheuz](https://github.com/limematheuz)
 
-## Featured Projects
+## Architecture
 
-- **WorkHive** — Multi-tenant SaaS operations & invoicing platform for service companies (`Python`, `FastAPI`, `Next.js`, `TypeScript`, `PostgreSQL`, `Docker`, `Nginx`, `AWS EC2`).
-- **Elha Laser Center** — International WordPress platforms across Spain, France, and Italy (`WordPress`, `PHP`, `JavaScript`, `SQL`, `Make`, `SEO`).
-- **Light Eyes** — Automated cybersecurity audit reporting platform (`Angular`, `TypeScript`, `C#`, `ASP.NET`, `PostgreSQL`, `JWT`).
-- **MatFlix** — Full-stack movie catalog with JWT authentication (`React`, `JavaScript`, `C#`, `.NET`, `SQL Server`, `Azure`).
-- **Pedro's Remodeling & RRJ Remodeling** — Corporate websites with accessible lead-capture forms (`React`, `JavaScript`, `Firebase`, `Figma`).
-
-## Local Development
-
-```bash
-npm install
-npm run dev
+```text
+src/
+├── components/
+│   ├── sections/   # Modular page sections (Hero, Projects, Experience/Education, Stack, Dock, Footer)
+│   └── ui/         # Reusable primitives (PixelatedCanvas, CutoutCard, Dock, Badge, ButtonLink)
+├── data/           # Typed ES/EN single source of truth for projects, timeline, education & stack
+├── hooks/          # System-aware & persistent color-scheme hook
+├── lib/            # Class merging utilities
+└── styles/         # Global Light/Dark CSS custom properties & Tailwind v4 theme
 ```
 
-## Build
+## Development (pnpm)
 
 ```bash
-npm run build
+pnpm install
+pnpm dev
+```
+
+## Production Build
+
+```bash
+pnpm build
 ```
