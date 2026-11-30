@@ -29,7 +29,6 @@ interface SampledCell {
   g: number;
   b: number;
   a: number;
-  seed: number;
 }
 
 function parseHexRgb(hex: string): [number, number, number] {
@@ -58,34 +57,38 @@ function hash2d(x: number, y: number): number {
 
 export function PixelatedCanvas({
   src,
-  width = 420,
-  height = 460,
-  cellSize = 5,
-  dotScale = 0.86,
+  width = 410,
+  height = 430,
+  cellSize = 4,
+  dotScale = 0.88,
   shape = "square",
   interactive = true,
   distortionMode = "swirl",
   distortionRadius = 95,
   distortionStrength = 14,
   followSpeed = 0.18,
-  dropoutStrength = 0.06,
+  dropoutStrength = 0.04,
   tintColor = "#3b82f6",
-  tintStrength = 0.12,
+  tintStrength = 0.04,
   className,
   onPointerCoordsChange,
 }: PixelatedCanvasProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const pointerTarget = useRef({ x: -9999, y: -9999, active: false });
   const pointerCurrent = useRef({ x: -9999, y: -9999 });
 
   useEffect(() => {
+    const container = containerRef.current;
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas || !container) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     let animationFrame = 0;
     let cancelled = false;
+    let isOffscreenPaused = false;
+    let isLoaded = false;
     let cells: SampledCell[] = [];
 
     const reducedMotion = window.matchMedia(
@@ -104,7 +107,8 @@ export function PixelatedCanvas({
     img.src = src;
 
     const renderFrame = () => {
-      if (cancelled) return;
+      animationFrame = 0;
+      if (cancelled || isOffscreenPaused || !isLoaded) return;
       ctx.clearRect(0, 0, width, height);
 
       if (pointerTarget.current.active) {
@@ -152,9 +156,8 @@ export function PixelatedCanvas({
               drawX -= nx * force * 0.75;
               drawY -= ny * force * 0.75;
             } else {
-              // Swirl: tangential twist + gentle radial push
-              drawX += (-ny * force * 1.15 + nx * force * 0.3);
-              drawY += (nx * force * 1.15 + ny * force * 0.3);
+              drawX += -ny * force * 1.15 + nx * force * 0.3;
+              drawY += nx * force * 1.15 + ny * force * 0.3;
             }
           }
         }
@@ -174,10 +177,57 @@ export function PixelatedCanvas({
         }
       }
 
-      if (interactive && !reducedMotion) {
+      if (interactive && !reducedMotion && !isOffscreenPaused) {
         animationFrame = requestAnimationFrame(renderFrame);
       }
     };
+
+    const startLoop = () => {
+      isOffscreenPaused = false;
+      if (isLoaded && animationFrame === 0) {
+        renderFrame();
+      }
+    };
+
+    const stopLoop = () => {
+      isOffscreenPaused = true;
+      if (animationFrame !== 0) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+      }
+    };
+
+    // Pause heavy canvas loop when off-screen via contentvisibilityautostatechange + IntersectionObserver fallback
+    const onContentVisibility = (e: Event) => {
+      const skipped = (e as Event & { skipped?: boolean }).skipped;
+      if (skipped) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    };
+
+    const supportsContentVisibility =
+      "contentVisibility" in document.documentElement.style;
+    let observer: IntersectionObserver | null = null;
+
+    if (supportsContentVisibility) {
+      container.addEventListener(
+        "contentvisibilityautostatechange",
+        onContentVisibility
+      );
+    } else if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) startLoop();
+            else stopLoop();
+          }
+        },
+        { rootMargin: "200px" }
+      );
+      observer.observe(container);
+    }
 
     img.onload = () => {
       if (cancelled) return;
@@ -187,12 +237,12 @@ export function PixelatedCanvas({
       const offCtx = offscreen.getContext("2d");
       if (!offCtx) return;
 
-      // Fit portrait cleanly anchored to bottom-center
-      const scale = Math.min(width / img.width, height / img.height) * 0.96;
+      // Cover-fit portrait keeping head & suspenders centered cleanly
+      const scale = Math.max(width / img.width, height / img.height);
       const drawW = img.width * scale;
       const drawH = img.height * scale;
       const offsetX = (width - drawW) / 2;
-      const offsetY = height - drawH;
+      const offsetY = (height - drawH) * 0.2;
 
       offCtx.clearRect(0, 0, width, height);
       offCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
@@ -207,8 +257,9 @@ export function PixelatedCanvas({
           if (alpha < 28) continue;
 
           const seed = hash2d(x, y);
-          // Apply stochastic feathering only along semi-transparent outer contour
-          if (alpha < 190 && seed < dropoutStrength * 2.5) continue;
+          // Subtle corner feathering only along extreme outer border
+          const edgeDist = Math.min(x, width - x, y, height - y);
+          if (edgeDist < 12 && seed < dropoutStrength * 3) continue;
 
           nextCells.push({
             x,
@@ -217,18 +268,25 @@ export function PixelatedCanvas({
             g: imageData[idx + 1],
             b: imageData[idx + 2],
             a: alpha / 255,
-            seed,
           });
         }
       }
 
       cells = nextCells;
+      isLoaded = true;
       renderFrame();
     };
 
     return () => {
       cancelled = true;
-      cancelAnimationFrame(animationFrame);
+      stopLoop();
+      if (supportsContentVisibility) {
+        container.removeEventListener(
+          "contentvisibilityautostatechange",
+          onContentVisibility
+        );
+      }
+      observer?.disconnect();
     };
   }, [
     src,
@@ -248,23 +306,32 @@ export function PixelatedCanvas({
   ]);
 
   return (
-    <canvas
-      ref={canvasRef}
-      style={{ width, height }}
-      onPointerMove={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        pointerTarget.current = { x, y, active: true };
-        onPointerCoordsChange?.({ x: Math.round(x), y: Math.round(y) });
+    <div
+      ref={containerRef}
+      style={{
+        contentVisibility: "auto",
+        containIntrinsicSize: `auto ${width}px auto ${height}px`,
       }}
-      onPointerLeave={() => {
-        pointerTarget.current.active = false;
-        onPointerCoordsChange?.(null);
-      }}
-      aria-label="Retrato interactivo pixelado de Matheus Ribeiro"
-      role="img"
-      className={cn("block max-w-full touch-none select-none", className)}
-    />
+      className="flex w-full items-center justify-center"
+    >
+      <canvas
+        ref={canvasRef}
+        style={{ width, height }}
+        onPointerMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          pointerTarget.current = { x, y, active: true };
+          onPointerCoordsChange?.({ x: Math.round(x), y: Math.round(y) });
+        }}
+        onPointerLeave={() => {
+          pointerTarget.current.active = false;
+          onPointerCoordsChange?.(null);
+        }}
+        aria-label="Retrato interactivo pixelado de Matheus Ribeiro"
+        role="img"
+        className={cn("block max-w-full touch-none select-none", className)}
+      />
+    </div>
   );
 }

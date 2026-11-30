@@ -112,22 +112,22 @@ export function HeroSection({ locale, theme }: HeroSectionProps) {
             </div>
 
             {/* Canvas Stage */}
-            <div className="relative flex items-end justify-center bg-gradient-to-b from-transparent via-accent-soft/25 to-accent-soft/55 pt-4">
+            <div className="relative flex items-center justify-center bg-elevated">
               <PixelatedCanvas
-                src="/images/matheus-portrait.png"
-                width={390}
-                height={410}
+                src="/images/matheus-cv-portrait.webp"
+                width={428}
+                height={430}
                 cellSize={cellSize}
-                dotScale={0.86}
+                dotScale={0.88}
                 shape="square"
                 interactive
                 distortionMode={mode}
                 distortionRadius={95}
                 distortionStrength={15}
                 followSpeed={0.18}
-                dropoutStrength={0.05}
+                dropoutStrength={0.04}
                 tintColor={theme === "dark" ? "#3b82f6" : "#2563eb"}
-                tintStrength={theme === "dark" ? 0.14 : 0.08}
+                tintStrength={0.04}
                 onPointerCoordsChange={setCoords}
               />
             </div>

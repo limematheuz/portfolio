@@ -118,7 +118,10 @@ export function CutoutCard({
             >
               <ChevronLeft className="h-3.5 w-3.5" />
             </button>
-            <span className="max-w-[165px] truncate px-1 font-mono text-[11px]">
+            <span
+              title={currentMedia?.caption}
+              className="max-w-[120px] truncate px-1 font-mono text-[11px]"
+            >
               {activeSlide + 1}/{media.length} · {currentMedia?.caption}
             </span>
             <button

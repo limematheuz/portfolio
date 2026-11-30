@@ -171,24 +171,24 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/limematheuz",
     media: [
       {
-        src: "/images/workhive-dashboard.png",
+        src: "/images/workhive-1-desktop.webp",
         caption: {
-          es: "Resumen y Operación Diaria",
-          en: "Daily Operations Overview",
+          es: "Desktop · Panel de Operación Diaria",
+          en: "Desktop · Daily Operations Dashboard",
         },
       },
       {
-        src: "/images/workhive-kanban.png",
+        src: "/images/workhive-2-tablet.webp",
         caption: {
-          es: "Tablero Kanban de Campo",
-          en: "Field Operations Kanban",
+          es: "Tablet · Tablero Kanban de Campo",
+          en: "Tablet · Field Operations Kanban",
         },
       },
       {
-        src: "/images/workhive-invoices.png",
+        src: "/images/workhive-3-mobile-worker.webp",
         caption: {
-          es: "Gestión de Facturación",
-          en: "Invoicing & Finance",
+          es: "Móvil · Portal del Trabajador (/worker)",
+          en: "Mobile · Field Worker App (/worker)",
         },
       },
     ],
@@ -198,12 +198,12 @@ export const PROJECTS: ProjectItem[] = [
     title: "Elha Laser Center",
     period: { es: "2025 – 2026", en: "2025 – 2026" },
     category: {
-      es: "Plataformas Internacionales ES · IT · FR",
-      en: "International Web Portals ES · IT · FR",
+      es: "Portales Web ES · FR · IT",
+      en: "Web Portals ES · FR · IT",
     },
     description: {
-      es: "Desarrollo, mantenimiento evolutivo y optimización de los portales internacionales de la marca en España, Italia y Francia. Mejoras de SEO técnico, maquetación responsive, funcionalidades a medida con PHP y JavaScript, gestión SQL y automatizaciones de campañas con Make.",
-      en: "Development, ongoing evolution, and optimization of international brand websites across Spain, Italy, and France. Technical SEO, responsive layouts, custom PHP & JavaScript features, SQL database management, and Make campaign automations.",
+      es: "Desarrollo, mantenimiento evolutivo y optimización de los portales internacionales de la marca en España, Francia e Italia. Mejoras de SEO técnico, maquetación responsive, funcionalidades a medida con PHP y JavaScript, gestión SQL y automatizaciones de campañas con Make.",
+      en: "Development, ongoing evolution, and optimization of international brand websites across Spain, France, and Italy. Technical SEO, responsive layouts, custom PHP & JavaScript features, SQL database management, and Make campaign automations.",
     },
     technologies: [
       "WordPress",
@@ -219,24 +219,24 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://www.elhadepilacionlaser.com/",
     media: [
       {
-        src: "/images/elha-es.png",
+        src: "/images/elha-1-es-locator.webp",
         caption: {
-          es: "España · Propuesta de valor y cifras",
-          en: "Spain · Value Proposition & Metrics",
+          es: "España · Buscador de Centros y Mapa",
+          en: "Spain · Interactive Center Locator",
         },
       },
       {
-        src: "/images/elha-it.png",
+        src: "/images/elha-2-fr-centres.webp",
         caption: {
-          es: "Italia · Programa Elha Pro",
-          en: "Italy · Elha Pro Program",
+          es: "Francia · Clínicas Toulouse y Montpellier",
+          en: "France · Toulouse & Montpellier Clinics",
         },
       },
       {
-        src: "/images/elha-fr.png",
+        src: "/images/elha-3-it-packs.webp",
         caption: {
-          es: "Francia · Directorio de Centros",
-          en: "France · Centers Directory",
+          es: "Italia · Catálogo de Packs y Tarifas",
+          en: "Italy · Treatment Packs & Pricing",
         },
       },
     ],
@@ -263,7 +263,7 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/limematheuz",
     media: [
       {
-        src: "/images/light-eyes.png",
+        src: "/images/light-eyes.webp",
         caption: { es: "Panel Light Eyes", en: "Light Eyes Platform" },
       },
     ],
@@ -291,7 +291,7 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: "https://github.com/limematheuz",
     media: [
       {
-        src: "/images/matflix.png",
+        src: "/images/matflix.webp",
         caption: { es: "Interfaz principal MatFlix", en: "MatFlix Main UI" },
       },
     ],
@@ -309,8 +309,16 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://pedrosremodelingnc.com/",
     media: [
       {
-        src: "/images/pedros-remodeling.png",
-        caption: { es: "Pedro's Remodeling Web", en: "Pedro's Remodeling Website" },
+        src: "/images/pedros-1-showcase.webp",
+        caption: { es: "Presentación Multi-dispositivo", en: "Multi-device Showcase" },
+      },
+      {
+        src: "/images/pedros-2-desktop-hero.webp",
+        caption: { es: "Desktop · Portada y Métricas", en: "Desktop · Hero & Metrics" },
+      },
+      {
+        src: "/images/pedros-3-desktop-story.webp",
+        caption: { es: "Desktop · Proyectos y Equipo", en: "Desktop · Projects & Story" },
       },
     ],
   },
@@ -327,8 +335,16 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://rrjremodeling.com/",
     media: [
       {
-        src: "/images/rrj-remodeling.png",
-        caption: { es: "RRJ Remodeling Web", en: "RRJ Remodeling Website" },
+        src: "/images/rrj-1-showcase.webp",
+        caption: { es: "Presentación Tablet y Web", en: "Tablet & Web Showcase" },
+      },
+      {
+        src: "/images/rrj-2-desktop-hero.webp",
+        caption: { es: "Desktop · Portada Aérea", en: "Desktop · Aerial Hero" },
+      },
+      {
+        src: "/images/rrj-3-desktop-financing.webp",
+        caption: { es: "Desktop · Financiación y Servicios", en: "Desktop · Financing & Services" },
       },
     ],
   },
