@@ -38,16 +38,16 @@ export function Navbar({
             className="mr-2 hidden items-center gap-5 text-sm font-medium text-muted md:flex"
           >
             <a
-              href="#projects"
-              className="transition-colors hover:text-foreground"
-            >
-              {t.navProjects}
-            </a>
-            <a
               href="#experience"
               className="transition-colors hover:text-foreground"
             >
               {t.navExperience}
+            </a>
+            <a
+              href="#projects"
+              className="transition-colors hover:text-foreground"
+            >
+              {t.navProjects}
             </a>
             <a
               href="#stack"

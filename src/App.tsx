@@ -31,8 +31,8 @@ export function App() {
       />
       <main>
         <HeroSection locale={locale} theme={theme} />
-        <ProjectsSection locale={locale} />
         <ExperienceEducationSection locale={locale} />
+        <ProjectsSection locale={locale} />
         <StackSection locale={locale} />
       </main>
       <Footer locale={locale} />

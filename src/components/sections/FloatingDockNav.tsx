@@ -35,11 +35,11 @@ export function FloatingDockNav({
           <DockIcon href="#top" label={t.dockHome}>
             <Home className="h-4 w-4" />
           </DockIcon>
-          <DockIcon href="#projects" label={t.dockProjects}>
-            <FolderGit2 className="h-4 w-4" />
-          </DockIcon>
           <DockIcon href="#experience" label={t.dockExperience}>
             <Briefcase className="h-4 w-4" />
+          </DockIcon>
+          <DockIcon href="#projects" label={t.dockProjects}>
+            <FolderGit2 className="h-4 w-4" />
           </DockIcon>
           <DockIcon href="#stack" label={t.dockStack}>
             <Code2 className="h-4 w-4" />
