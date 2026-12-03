@@ -168,7 +168,7 @@ export const PROJECTS: ProjectItem[] = [
       "AWS EC2",
     ],
     featured: true,
-    repoUrl: "https://github.com/limematheuz",
+    repoUrl: "https://github.com/limematheuz/workhive",
     media: [
       {
         src: "/images/workhive-1-desktop.webp",
